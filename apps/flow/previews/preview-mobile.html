@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>FLOW by MAM — Mobile Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1600px;
+    height: 960px;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #fff7ed 0%, #eef2f6 42%, #dde5ef 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 40px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .header-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #fed7aa;
+    color: #9a3412;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .header-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff3b4e, #ff922b);
+  }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    font-size: 13px;
+    color: #475569;
+    margin-top: 3px;
+  }
+
+  .phones-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 72px;
+  }
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Modern Android Frame */
+  .phone {
+    width: 342px;
+    height: 708px;
+    border-radius: 44px;
+    background: #0f172a;
+    padding: 10px;
+    box-shadow: 0 30px 60px -18px rgba(15, 23, 42, 0.34), 0 0 0 1px rgba(255,255,255,0.18) inset;
+    position: relative;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 34px;
+    background: #f8fafc;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .screen.dark {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 107, 43, 0.24) 0%, rgba(15, 23, 42, 0) 58%),
+      radial-gradient(circle at 15% 15%, rgba(30, 58, 138, 0.45) 0%, rgba(11, 18, 32, 0) 60%),
+      linear-gradient(180deg, #0b1220 0%, #111827 100%);
+    color: #ffffff;
+  }
+
+  .punch-hole {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #0f172a;
+    z-index: 20;
+  }
+
+  .status-bar {
+    height: 32px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+    flex-shrink: 0;
+  }
+  .status-bar.light { color: #f8fafc; }
+  .sb-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .caption {
+    text-align: center;
+  }
+  .caption strong {
+    display: block;
+    font-size: 14px;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  .caption span {
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  /* Companion Icon Helper */
+  .comp-icon-wrap {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .comp-icon-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .notif-badge {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+    color: #ea580c;
+  }
+
+  /* === PHONE 1: Mobile Web / PWA === */
+  .pwa-top {
+    height: 52px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .pwa-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .pwa-brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+  .pwa-brand-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1;
+  }
+  .pwa-brand-sub {
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .pwa-user {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    background: #f1f5f9;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .pwa-body {
+    flex: 1;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    position: relative;
+  }
+  .pwa-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pwa-hdr h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .m-month {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 5px 10px;
+    color: #334155;
+  }
+  .m-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .m-kpi {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 11px 12px;
+  }
+  .m-kpi.full {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+    border-color: #fed7aa;
+  }
+  .m-kpi-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+  .m-kpi-val {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .m-kpi-chip {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    color: #047857;
+  }
+  .m-sec {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .m-sec-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .m-sec-title a {
+    color: #ea580c;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .m-tx {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 0;
+    border-top: 1px solid #f1f5f9;
+  }
+  .m-tx:first-of-type { border-top: none; padding-top: 2px; }
+  .m-tx-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .m-tx-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .m-tx-sub {
+    font-size: 10px;
+    color: #64748b;
+  }
+  .m-tx-right {
+    margin-left: auto;
+    text-align: right;
+  }
+  .m-tx-amt {
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .m-badge {
+    display: inline-block;
+    font-size: 8.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+
+  .fab {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    background: #ea580c;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 10px 22px -6px rgba(234, 88, 12, 0.7);
+  }
+
+  .bottom-nav {
+    height: 62px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 4px 4px 8px;
+    flex-shrink: 0;
+  }
+  .bn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 9px;
+    font-weight: 600;
+    color: #64748b;
+    border-radius: 10px;
+    position: relative;
+  }
+  .bn-item.active {
+    color: #ea580c;
+    background: #fff7ed;
+    font-weight: 700;
+  }
+  .bn-item svg { width: 18px; height: 18px; }
+  .bn-dot {
+    position: absolute;
+    top: 4px;
+    right: 15px;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 8px;
+    font-weight: 800;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid #fff;
+  }
+
+  /* === PHONE 2: Android Companion (FLOW Notif) === */
+  .m3-top {
+    height: 56px;
+    background: #ffffff;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .m3-top-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .m3-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+  }
+  .m3-tab {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    padding: 11px 0 10px;
+    position: relative;
+  }
+  .m3-tab.active {
+    color: #ea580c;
+    font-weight: 700;
+  }
+  .m3-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 24%;
+    right: 24%;
+    height: 3px;
+    background: #ea580c;
+    border-radius: 3px 3px 0 0;
+  }
+  .m3-body {
+    flex: 1;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .m3-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .m3-card-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .m3-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .m3-card p {
+    font-size: 11.5px;
+    color: #475569;
+    line-height: 1.4;
+  }
+  .m3-pill-ok {
+    font-size: 10px;
+    font-weight: 700;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .m3-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .m3-stat-box {
+    background: #ffedd5;
+    color: #9a3412;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .m3-stat-box.neutral {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .m3-stat-num {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .m3-stat-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .m3-url {
+    margin-top: 8px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .m3-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .switch {
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: #ea580c;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+  .m3-btn-primary {
+    margin-top: auto;
+    height: 44px;
+    border-radius: 999px;
+    background: #ea580c;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 18px -6px rgba(234, 88, 12, 0.55);
+  }
+  .m3-btn-outline {
+    height: 40px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1.5px solid #cbd5e1;
+    color: #ea580c;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gesture-bar {
+    height: 18px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .gesture-bar span {
+    width: 108px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(15, 23, 42, 0.25);
+  }
+  .gesture-bar.light span {
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  /* === PHONE 3: Home Screen Comparison === */
+  .hs-clock {
+    text-align: center;
+    margin-top: 34px;
+    margin-bottom: 42px;
+  }
+  .hs-time {
+    font-size: 56px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #f8fafc;
+  }
+  .hs-date {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .hs-compare-label {
+    text-align: center;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #fb923c;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .hs-icons {
+    display: flex;
+    justify-content: center;
+    gap: 38px;
+    margin-bottom: 44px;
+  }
+  .hs-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+  .hs-icon-lg {
+    width: 78px;
+    height: 78px;
+    box-shadow: 0 14px 28px -8px rgba(255, 107, 43, 0.45);
+    border-radius: 19px;
+  }
+  .hs-icon-lg img {
+    width: 78px;
+    height: 78px;
+    border-radius: 19px;
+    display: block;
+  }
+  .hs-app-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .hs-app-tag {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .adaptive-card {
+    margin: 0 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 14px 12px 16px;
+  }
+  .adaptive-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #cbd5e1;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .adaptive-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+  }
+  .ad-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+  .ad-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+  }
+  .ad-circle img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ad-squircle {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .ad-squircle img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ad-mono {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #3b2314;
+    border: 1px solid rgba(254, 215, 170, 0.25);
+    display: grid;
+    place-items: center;
+  }
+
+  .hs-dock {
+    margin: auto 22px 12px;
+    height: 54px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 12px;
+  }
+  .dock-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.14);
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-pill"><span class="header-dot"></span> FLOW by MAM • Mobile Ecosystem Preview</div>
+    <h1>Tampilan Mobile Web (PWA), Android Companion &amp; Home Screen</h1>
+    <p>Tema Sunrise Cashflow (#EA580C) dengan pembeda visual jelas antara ikon PWA <strong>FLOW</strong> dan APK companion <strong>FLOW Notif</strong></p>
+  </div>
+
+  <div class="phones-row">
+
+    <!-- PHONE 1: Mobile Web / PWA -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="screen">
+          <div class="punch-hole"></div>
+          <div class="status-bar">
+            <span>15:26</span>
+            <span class="sb-icons">5G • 94%</span>
+          </div>
+
+          <header class="pwa-top">
+            <div class="pwa-brand">
+              <img src="./flow-icon-preview.png" alt="FLOW">
+              <div>
+                <div class="pwa-brand-name">FLOW</div>
+                <div class="pwa-brand-sub">by MAM</div>
+              </div>
+            </div>
+            <span class="pwa-user">owner</span>
+          </header>
+
+          <div class="pwa-body">
+            <div class="pwa-hdr">
+              <h2>Dashboard</h2>
+              <span class="m-month">‹ Des 2026 ›</span>
+            </div>
+
+            <div class="m-kpi-grid">
+              <div class="m-kpi">
+                <div class="m-kpi-lbl">Saldo Debit</div>
+                <div class="m-kpi-val" style="color:#047857">Rp 24,5 jt</div>
+              </div>
+              <div class="m-kpi">
+                <div class="m-kpi-lbl">Tagihan CC</div>
+                <div class="m-kpi-val" style="color:#be123c">Rp 3,85 jt</div>
+              </div>
+              <div class="m-kpi full">
+                <div>
+                  <div class="m-kpi-lbl">Selisih Bersih (Net)</div>
+                  <div class="m-kpi-val" style="color:#047857;font-size:18px">+Rp 11.580.000</div>
+                </div>
+                <span class="m-kpi-chip">Surplus</span>
+              </div>
+            </div>
+
+            <div class="m-sec">
+              <div class="m-sec-title">
+                <span>Transaksi Terbaru</span>
+                <a href="#">Semua →</a>
+              </div>
+
+              <div class="m-tx">
+                <div class="m-tx-ico" style="background:#ecfdf5;color:#047857">↓</div>
+                <div>
+                  <div class="m-tx-name">Gaji Bulanan</div>
+                  <div class="m-tx-sub">BCA Debit • 25 Des</div>
+                </div>
+                <div class="m-tx-right">
+                  <div class="m-tx-amt" style="color:#047857">+Rp 18 jt</div>
+                  <span class="m-badge" style="background:#ecfdf5;color:#047857">INCOME</span>
+                </div>
+              </div>
+
+              <div class="m-tx">
+                <div class="m-tx-ico" style="background:#fff1f2;color:#be123c">↑</div>
+                <div>
+                  <div class="m-tx-name">Superindo Market</div>
+                  <div class="m-tx-sub">BCA CC • 26 Des</div>
+                </div>
+                <div class="m-tx-right">
+                  <div class="m-tx-amt" style="color:#be123c">-Rp 425 rb</div>
+                  <span class="m-badge" style="background:#fff1f2;color:#be123c">EXPENSE</span>
+                </div>
+              </div>
+
+              <div class="m-tx">
+                <div class="m-tx-ico" style="background:#fef9c3;color:#854d0e">◷</div>
+                <div>
+                  <div class="m-tx-name">Kopi Kenangan</div>
+                  <div class="m-tx-sub">FLOW Notif • 28 Des</div>
+                </div>
+                <div class="m-tx-right">
+                  <div class="m-tx-amt" style="color:#854d0e">-Rp 48 rb</div>
+                  <span class="m-badge" style="background:#fef9c3;color:#854d0e">PENDING</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fab">+ Catat</div>
+          </div>
+
+          <nav class="bottom-nav">
+            <div class="bn-item active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              Dashboard
+            </div>
+            <div class="bn-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Analitik
+            </div>
+            <div class="bn-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+              <span class="bn-dot">3</span>
+              Inbox
+            </div>
+            <div class="bn-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Jurnal
+            </div>
+            <div class="bn-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>
+              Akun
+            </div>
+          </nav>
+          <div class="gesture-bar"><span></span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>Mobile Web / PWA (FLOW)</strong>
+        <span>Tema #EA580C • Warna semantik terjaga</span>
+      </div>
+    </div>
+
+    <!-- PHONE 2: Android Companion (FLOW Notif) -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="screen">
+          <div class="punch-hole"></div>
+          <div class="status-bar">
+            <span>15:26</span>
+            <span class="sb-icons">5G • 94%</span>
+          </div>
+
+          <div class="m3-top">
+            <div class="comp-icon-wrap" style="width:30px;height:30px;">
+              <img src="./flow-icon-preview.png" alt="FLOW Notif" style="border-radius:7px;">
+              <div class="notif-badge" style="width:12px;height:12px;top:-2px;right:-2px;">
+                <svg width="7" height="7" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+            </div>
+            <span class="m3-top-title">FLOW Notif</span>
+          </div>
+
+          <div class="m3-tabs">
+            <div class="m3-tab active">Status</div>
+            <div class="m3-tab">Aplikasi</div>
+            <div class="m3-tab">Log</div>
+          </div>
+
+          <div class="m3-body">
+            <div class="m3-card">
+              <div class="m3-card-row">
+                <h3>Akses Notifikasi</h3>
+                <span class="m3-pill-ok">Aktif</span>
+              </div>
+              <p>Listener terhubung ke sistem Android. Filter OTP/PIN/CVV aktif otomatis.</p>
+            </div>
+
+            <div class="m3-card">
+              <div class="m3-toggle">
+                <div>
+                  <h3>Tangkap Notifikasi</h3>
+                  <p>Simpan ke antrean offline SQLite</p>
+                </div>
+                <div class="switch"></div>
+              </div>
+            </div>
+
+            <div class="m3-card">
+              <h3>Antrean Sinkronisasi</h3>
+              <div class="m3-stats">
+                <div class="m3-stat-box">
+                  <div class="m3-stat-num">0</div>
+                  <div class="m3-stat-lbl">Pending</div>
+                </div>
+                <div class="m3-stat-box neutral">
+                  <div class="m3-stat-num">128</div>
+                  <div class="m3-stat-lbl">Tersinkron</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="m3-card">
+              <div class="m3-card-row">
+                <h3>Server Lokal</h3>
+                <span style="font-size:10px;font-weight:700;color:#047857">● Terhubung</span>
+              </div>
+              <div class="m3-url">http://192.168.1.10:8080</div>
+            </div>
+
+            <div class="m3-btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Sinkronkan Sekarang
+            </div>
+            <div class="m3-btn-outline">Uji Koneksi Server</div>
+          </div>
+
+          <div class="gesture-bar"><span></span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>Android Companion (FLOW Notif)</strong>
+        <span>Material 3 • Theme.kt (#EA580C / #FFEDD5)</span>
+      </div>
+    </div>
+
+    <!-- PHONE 3: Home Screen PWA vs Companion -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="screen dark">
+          <div class="punch-hole"></div>
+          <div class="status-bar light">
+            <span>15:26</span>
+            <span class="sb-icons">5G • 94%</span>
+          </div>
+
+          <div class="hs-clock">
+            <div class="hs-time">15:26</div>
+            <div class="hs-date">Senin, 28 Desember</div>
+          </div>
+
+          <div class="hs-compare-label">Perbandingan Ikon di Home Screen</div>
+
+          <div class="hs-icons">
+            <!-- Web PWA Icon -->
+            <div class="hs-app">
+              <div class="hs-icon-lg">
+                <img src="./flow-icon-preview.png" alt="FLOW PWA">
+              </div>
+              <span class="hs-app-name">FLOW</span>
+              <span class="hs-app-tag">Web PWA</span>
+            </div>
+
+            <!-- Android Companion Icon with Bell Badge -->
+            <div class="hs-app">
+              <div class="comp-icon-wrap hs-icon-lg">
+                <img src="./flow-icon-preview.png" alt="FLOW Notif">
+                <div class="notif-badge" style="width:26px;height:26px;top:-4px;right:-4px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </div>
+              </div>
+              <span class="hs-app-name">FLOW Notif</span>
+              <span class="hs-app-tag">Companion APK</span>
+            </div>
+          </div>
+
+          <div class="adaptive-card">
+            <div class="adaptive-title">Adaptive &amp; Material You Preview</div>
+            <div class="adaptive-row">
+              <div class="ad-item">
+                <div class="comp-icon-wrap" style="width:54px;height:54px;">
+                  <div class="ad-circle">
+                    <img src="./flow-icon-preview.png" alt="Circle">
+                  </div>
+                  <div class="notif-badge" style="width:18px;height:18px;top:-2px;right:-2px;">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  </div>
+                </div>
+                <span>Circle</span>
+              </div>
+
+              <div class="ad-item">
+                <div class="comp-icon-wrap" style="width:54px;height:54px;">
+                  <div class="ad-squircle">
+                    <img src="./flow-icon-preview.png" alt="Squircle">
+                  </div>
+                  <div class="notif-badge" style="width:18px;height:18px;top:-2px;right:-2px;">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  </div>
+                </div>
+                <span>Squircle</span>
+              </div>
+
+              <div class="ad-item">
+                <div class="ad-mono">
+                  <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                    <!-- Rising M ribbon monochrome silhouette -->
+                    <path d="M12 46 L21 24 C23 19 27 19 29 24 L33 34 L45 16 C47 13 51 14 52 17 L48 22 L38 38 C35 42 31 42 29 37 L25 27 L19 46 Z" fill="#fed7aa"/>
+                    <path d="M40 31 L48 46 L42 46 L36 35 Z" fill="#fed7aa" opacity="0.88"/>
+                    <!-- Subtle notification bell dot -->
+                    <circle cx="51" cy="13" r="5" fill="#fed7aa"/>
+                  </svg>
+                </div>
+                <span>Material You</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hs-dock">
+            <div class="dock-dot"></div>
+            <div class="dock-dot"></div>
+            <div class="dock-dot"></div>
+            <div class="dock-dot"></div>
+          </div>
+          <div class="gesture-bar light"><span></span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>Home Screen (PWA vs Companion)</strong>
+        <span>Mudah dibedakan + dukungan Material You</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

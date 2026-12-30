@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>FLOW by MAM — Perbandingan Logo M vs F</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1600px;
+    height: 960px;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #fff7ed 0%, #eef2f6 48%, #dde5ef 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #fed7aa;
+    color: #9a3412;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff3b4e, #ff922b);
+  }
+  .header h1 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    font-size: 13.5px;
+    color: #475569;
+    margin-top: 5px;
+    max-width: 1120px;
+  }
+
+  .grid {
+    width: 100%;
+    max-width: 1504px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .col-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 20px 44px -24px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .col-card.highlight {
+    border-color: #fdba74;
+    box-shadow: 0 22px 48px -22px rgba(234, 88, 12, 0.26);
+  }
+
+  .col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .col-head h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+  .col-head .sub {
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    white-space: nowrap;
+  }
+  .tag.orange {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+  }
+  .tag.solid {
+    background: #ea580c;
+    color: #ffffff;
+  }
+
+  /* Hero Dark Showcase */
+  .hero-dark {
+    height: 274px;
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 107, 43, 0.26) 0%, rgba(11, 18, 32, 0) 64%),
+      linear-gradient(180deg, #0b1220 0%, #111827 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+  }
+  .hero-icon {
+    width: 146px;
+    height: 146px;
+    border-radius: 35px;
+    filter: drop-shadow(0 18px 28px rgba(255, 90, 40, 0.34));
+    display: block;
+  }
+  .hero-name {
+    text-align: center;
+  }
+  .hero-name strong {
+    display: block;
+    color: #f8fafc;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .hero-name span {
+    display: block;
+    color: #94a3b8;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-top: 2px;
+  }
+
+  /* Web Lockup Strip */
+  .strip-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #94a3b8;
+    margin-bottom: 8px;
+  }
+  .web-strip {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .web-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .mini-tab {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 7px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .mini-tab .fav {
+    width: 16px;
+    height: 16px;
+    display: block;
+    border-radius: 4px;
+  }
+  .mini-tab .x {
+    color: #94a3b8;
+    margin-left: 8px;
+    font-weight: 400;
+  }
+  .lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 7px 13px;
+  }
+  .lockup .lk-icon {
+    width: 34px;
+    height: 34px;
+    display: block;
+    border-radius: 8px;
+  }
+  .lk-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.05;
+  }
+  .lk-text span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  /* Dark Home Screen Strip */
+  .hs-strip {
+    background: linear-gradient(180deg, #0f172a 0%, #162033 100%);
+    border-radius: 14px;
+    padding: 12px 14px 14px;
+  }
+  .hs-strip .strip-label {
+    color: #fb923c;
+  }
+  .hs-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding-top: 2px;
+  }
+  .hs-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .hs-ic-wrap {
+    width: 58px;
+    height: 58px;
+    position: relative;
+  }
+  .hs-ic-wrap > img,
+  .hs-ic-wrap > svg {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    display: block;
+  }
+  .bell-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #ea580c;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.4);
+  }
+  .mono-circle {
+    width: 54px;
+    height: 54px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: #3b2314;
+    border: 1px solid rgba(254, 215, 170, 0.28);
+    display: grid;
+    place-items: center;
+  }
+  .hs-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .hs-sub {
+    font-size: 9.5px;
+    color: #94a3b8;
+    font-weight: 600;
+    margin-top: -3px;
+  }
+
+  /* Bottom Verdict Note */
+  .note {
+    margin-top: auto;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #334155;
+  }
+  .note.warm {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    color: #7c2d12;
+  }
+  .note strong { color: #0f172a; }
+  .note.warm strong { color: #9a3412; }
+
+  .footer-tip {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-size: 12px;
+    color: #334155;
+    font-weight: 500;
+  }
+  .footer-tip strong { color: #9a3412; }
+</style>
+</head>
+<body>
+
+  <!-- Reusable SVG Definitions & Symbols for F1 and F2 -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Shared Sunrise Cashflow Background Gradient -->
+      <linearGradient id="bg-sunrise" x1="0" y1="256" x2="256" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF344E"/>
+        <stop offset="46%" stop-color="#FF6629"/>
+        <stop offset="100%" stop-color="#FF9626"/>
+      </linearGradient>
+      <radialGradient id="bg-glow" cx="192" cy="56" r="150" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFC04D" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#FF6629" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Squircle Clip -->
+      <clipPath id="squircle-clip">
+        <rect x="0" y="0" width="256" height="256" rx="61"/>
+      </clipPath>
+
+      <!-- Soft Shadow Filter -->
+      <filter id="f-shadow" x="-20%" y="-20%" width="140%" height="145%">
+        <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#C8281C" flood-opacity="0.28"/>
+      </filter>
+      <filter id="f2-shadow" x="-20%" y="-20%" width="140%" height="145%">
+        <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#B91C1C" flood-opacity="0.25"/>
+      </filter>
+
+      <!-- F1 Gradients (Rising Ribbon F) -->
+      <linearGradient id="f1-stem" x1="60" y1="205" x2="128" y2="70" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF5938" stop-opacity="0.65"/>
+        <stop offset="30%" stop-color="#FFA033"/>
+        <stop offset="72%" stop-color="#FFD449"/>
+        <stop offset="100%" stop-color="#FFF099"/>
+      </linearGradient>
+      <linearGradient id="f1-top-ribbon" x1="78" y1="115" x2="205" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFAE29"/>
+        <stop offset="48%" stop-color="#FFD84A"/>
+        <stop offset="100%" stop-color="#FFF39E"/>
+      </linearGradient>
+      <linearGradient id="f1-top-edge" x1="90" y1="90" x2="205" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFE680" stop-opacity="0.2"/>
+        <stop offset="60%" stop-color="#FFF7BA" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      </linearGradient>
+      <linearGradient id="f1-fold-shadow" x1="68" y1="142" x2="124" y2="112" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF3B4E" stop-opacity="0.68"/>
+        <stop offset="100%" stop-color="#F97316" stop-opacity="0.1"/>
+      </linearGradient>
+      <linearGradient id="f1-mid-ribbon" x1="96" y1="146" x2="180" y2="116" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FA8B16"/>
+        <stop offset="52%" stop-color="#FFC62E"/>
+        <stop offset="100%" stop-color="#FFE97A"/>
+      </linearGradient>
+      <linearGradient id="f1-mid-under" x1="92" y1="158" x2="164" y2="128" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF5430" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#FB923C" stop-opacity="0.15"/>
+      </linearGradient>
+
+      <!-- F2 Gradients (Wave Stream F) -->
+      <linearGradient id="f2-pillar" x1="72" y1="204" x2="116" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF9F2E"/>
+        <stop offset="52%" stop-color="#FFC93C"/>
+        <stop offset="100%" stop-color="#FFE97F"/>
+      </linearGradient>
+      <linearGradient id="f2-top-arm" x1="88" y1="88" x2="202" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFD84D"/>
+        <stop offset="65%" stop-color="#FFE985"/>
+        <stop offset="100%" stop-color="#FFF5B8"/>
+      </linearGradient>
+      <linearGradient id="f2-mid-arm" x1="82" y1="148" x2="174" y2="122" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFB72B"/>
+        <stop offset="60%" stop-color="#FFD84F"/>
+        <stop offset="100%" stop-color="#FFE98A"/>
+      </linearGradient>
+
+      <!-- Symbol: F1 Rising Ribbon (bolder, centered) -->
+      <symbol id="icon-f1" viewBox="0 0 256 256">
+        <g clip-path="url(#squircle-clip)">
+          <rect width="256" height="256" fill="url(#bg-sunrise)"/>
+          <rect width="256" height="256" fill="url(#bg-glow)"/>
+
+          <g filter="url(#f-shadow)" transform="translate(-4, 4)">
+            <!-- Middle ribbon subtle underside fold -->
+            <path d="M98 160 C124 146, 152 142, 180 130 C172 147, 146 156, 106 168 Z" fill="url(#f1-mid-under)"/>
+
+            <!-- Middle flowing ribbon bar (bolder, rising gracefully rightward) -->
+            <path d="M91 134 C120 120, 151 119, 186 108 C178 126, 165 136, 147 142 C126 148, 106 153, 88 167 Z" fill="url(#f1-mid-ribbon)"/>
+            <!-- Crisp top crest highlight on middle ribbon -->
+            <path d="M95 134 C121 122, 150 121, 183 110 C155 123, 127 126, 97 140 Z" fill="#FFF3A6" opacity="0.7"/>
+
+            <!-- Main vertical curved stem (bolder weight matching reference M) -->
+            <path d="M58 202 C67 152, 74 110, 90 80 C102 58, 122 54, 150 56 L138 92 C120 91, 112 100, 106 120 C99 144, 94 170, 92 192 C91 199, 85 202, 76 202 Z" fill="url(#f1-stem)"/>
+
+            <!-- Soft fold crease where upper ribbon sweeps over stem -->
+            <path d="M84 96 C97 74, 118 68, 142 71 C130 85, 114 95, 104 118 C95 122, 88 128, 79 138 C80 124, 82 110, 84 96 Z" fill="url(#f1-fold-shadow)"/>
+
+            <!-- Sweeping upper ribbon arm soaring upward-right like positive cashflow -->
+            <path d="M74 128 C82 88, 102 62, 136 56 C162 52, 186 50, 212 36 C201 61, 183 77, 156 85 C128 93, 102 98, 80 130 Z" fill="url(#f1-top-ribbon)"/>
+
+            <!-- Subtle bright specular highlight along upper ribbon crest -->
+            <path d="M88 98 C103 73, 123 64, 150 60 C172 56, 190 52, 208 40 C190 58, 169 66, 145 72 C119 78, 103 86, 88 98 Z" fill="url(#f1-top-edge)"/>
+          </g>
+        </g>
+      </symbol>
+
+      <!-- Symbol: F2 Wave Stream (refined smooth geometric) -->
+      <symbol id="icon-f2" viewBox="0 0 256 256">
+        <g clip-path="url(#squircle-clip)">
+          <rect width="256" height="256" fill="url(#bg-sunrise)"/>
+          <rect width="256" height="256" fill="url(#bg-glow)"/>
+
+          <g filter="url(#f2-shadow)" transform="translate(-2, 4)">
+            <!-- Bold slanted rounded stem -->
+            <path d="M68 189 L88 78 C91 61, 105 52, 122 52 L131 52 L106 189 C104 199, 95 205, 85 205 C74 205, 66 198, 68 189 Z" fill="url(#f2-pillar)"/>
+
+            <!-- Smooth upper soaring wave bar -->
+            <path d="M90 78 C93 61, 107 52, 124 52 L182 50 C193 49, 201 57, 198 68 C195 79, 185 85, 173 86 L112 89 L88 89 Z" fill="url(#f2-top-arm)"/>
+
+            <!-- Middle parallel wave bar -->
+            <path d="M83 128 C108 122, 134 119, 159 114 C169 112, 177 119, 175 129 C173 139, 164 146, 153 148 C130 153, 105 156, 79 157 Z" fill="url(#f2-mid-arm)"/>
+          </g>
+
+          <!-- Clean subtle cutout notch accent for modern depth -->
+          <path d="M107 93 L115 93 L109 125 L101 127 Z" fill="#E84E24" opacity="0.20"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="header">
+    <div class="pill"><span class="pill-dot"></span> FLOW by MAM • Eksplorasi Simbol Logo</div>
+    <h1>Perbandingan Logo: M (MAM) vs F (FLOW)</h1>
+    <p>Untuk ekosistem multi-aplikasi, simbol <strong>F</strong> membedakan identitas produk <strong>FLOW</strong> dari aplikasi MAM berikutnya — sementara simbol <strong>M</strong> menonjolkan brand induk <strong>MAM</strong>.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- COLUMN 1: Reference M -->
+    <section class="col-card">
+      <div class="col-head">
+        <div>
+          <h2>Referensi: Logo M</h2>
+          <div class="sub">Fokus pada brand induk MAM</div>
+        </div>
+        <span class="tag">Saat ini di doc</span>
+      </div>
+
+      <div class="hero-dark">
+        <img class="hero-icon" src="./flow-icon-preview.png" alt="Logo M Reference">
+        <div class="hero-name">
+          <strong>MAM FLOW</strong>
+          <span>Brand Induk</span>
+        </div>
+      </div>
+
+      <div class="web-strip">
+        <div class="strip-label">Tampilan Tab Browser (16px) &amp; Sidebar Lockup</div>
+        <div class="web-row">
+          <div class="mini-tab">
+            <img class="fav" src="./flow-icon-preview.png" alt="fav">
+            <span>FLOW by MAM</span>
+            <span class="x">×</span>
+          </div>
+          <div class="lockup">
+            <img class="lk-icon" src="./flow-icon-preview.png" alt="logo">
+            <div class="lk-text">
+              <strong>FLOW</strong>
+              <span>by MAM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hs-strip">
+        <div class="strip-label">Home Screen &amp; Material You</div>
+        <div class="hs-row">
+          <div class="hs-item">
+            <div class="hs-ic-wrap">
+              <img src="./flow-icon-preview.png" alt="FLOW">
+            </div>
+            <span class="hs-lbl">FLOW</span>
+            <span class="hs-sub">Web PWA</span>
+          </div>
+          <div class="hs-item">
+            <div class="hs-ic-wrap">
+              <img src="./flow-icon-preview.png" alt="FLOW Notif">
+              <div class="bell-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+            </div>
+            <span class="hs-lbl">FLOW Notif</span>
+            <span class="hs-sub">Companion</span>
+          </div>
+          <div class="hs-item">
+            <div class="mono-circle">
+              <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+                <path d="M12 46 L21 24 C23 19 27 19 29 24 L33 34 L45 16 C47 13 51 14 52 17 L48 22 L38 38 C35 42 31 42 29 37 L25 27 L19 46 Z" fill="#fed7aa"/>
+                <path d="M40 31 L48 46 L42 46 L36 35 Z" fill="#fed7aa" opacity="0.88"/>
+              </svg>
+            </div>
+            <span class="hs-lbl">Themed</span>
+            <span class="hs-sub">Material You</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Catatan:</strong> Kuat sebagai identitas <strong>MAM</strong>, tapi ikon App #2/#3 nanti bisa terasa mirip jika semuanya memakai huruf <strong>M</strong>.
+      </div>
+    </section>
+
+    <!-- COLUMN 2: Opsi F1 (Rising Ribbon F) -->
+    <section class="col-card highlight">
+      <div class="col-head">
+        <div>
+          <h2>Opsi F1: Rising Ribbon F</h2>
+          <div class="sub">Gaya pita 3D mengalir seperti referensi</div>
+        </div>
+        <span class="tag solid">Rekomendasi</span>
+      </div>
+
+      <div class="hero-dark">
+        <svg class="hero-icon" viewBox="0 0 256 256"><use href="#icon-f1"/></svg>
+        <div class="hero-name">
+          <strong>FLOW by MAM</strong>
+          <span>Identitas Produk</span>
+        </div>
+      </div>
+
+      <div class="web-strip">
+        <div class="strip-label">Tampilan Tab Browser (16px) &amp; Sidebar Lockup</div>
+        <div class="web-row">
+          <div class="mini-tab">
+            <svg class="fav" viewBox="0 0 256 256"><use href="#icon-f1"/></svg>
+            <span>FLOW by MAM</span>
+            <span class="x">×</span>
+          </div>
+          <div class="lockup">
+            <svg class="lk-icon" viewBox="0 0 256 256"><use href="#icon-f1"/></svg>
+            <div class="lk-text">
+              <strong>FLOW</strong>
+              <span>by MAM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hs-strip">
+        <div class="strip-label">Home Screen &amp; Material You</div>
+        <div class="hs-row">
+          <div class="hs-item">
+            <div class="hs-ic-wrap">
+              <svg viewBox="0 0 256 256"><use href="#icon-f1"/></svg>
+            </div>
+            <span class="hs-lbl">FLOW</span>
+            <span class="hs-sub">Web PWA</span>
+          </div>
+          <div class="hs-item">
+            <div class="hs-ic-wrap">
+              <svg viewBox="0 0 256 256"><use href="#icon-f1"/></svg>
+              <div class="bell-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+            </div>
+            <span class="hs-lbl">FLOW Notif</span>
+            <span class="hs-sub">Companion</span>
+          </div>
+          <div class="hs-item">
+            <div class="mono-circle">
+              <svg width="30" height="30" viewBox="0 0 256 256" fill="none">
+                <g transform="translate(-4, 4)">
+                  <path d="M58 202 C67 152, 74 110, 90 80 C102 58, 122 54, 150 56 L138 92 C120 91, 112 100, 106 120 C99 144, 94 170, 92 192 C91 199, 85 202, 76 202 Z" fill="#fed7aa"/>
+                  <path d="M74 128 C82 88, 102 62, 136 56 C162 52, 186 50, 212 36 C201 61, 183 77, 156 85 C128 93, 102 98, 80 130 Z" fill="#fed7aa"/>
+                  <path d="M91 134 C120 120, 151 119, 186 108 C178 126, 165 136, 147 142 C126 148, 106 153, 88 167 Z" fill="#fed7aa" opacity="0.92"/>
+                </g>
+              </svg>
+            </div>
+            <span class="hs-lbl">Themed</span>
+            <span class="hs-sub">Material You</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note warm">
+        <strong>Keunggulan:</strong> Paling dekat dengan nuansa pita 3D referensi <strong>M</strong>, tapi langsung dikenali sebagai <strong>“FLOW”</strong> di Home Screen &amp; sidebar.
+      </div>
+    </section>
+
+    <!-- COLUMN 3: Opsi F2 (Wave Stream F) -->
+    <section class="col-card">
+      <div class="col-head">
+        <div>
+          <h2>Opsi F2: Wave Stream F</h2>
+          <div class="sub">Geometris tajam, kontras tinggi &amp; modern</div>
+        </div>
+        <span class="tag orange">Paling tajam</span>
+      </div>
+
+      <div class="hero-dark">
+        <svg class="hero-icon" viewBox="0 0 256 256"><use href="#icon-f2"/></svg>
+        <div class="hero-name">
+          <strong>FLOW by MAM</strong>
+          <span>Identitas Produk</span>
+        </div>
+      </div>
+
+      <div class="web-strip">
+        <div class="strip-label">Tampilan Tab Browser (16px) &amp; Sidebar Lockup</div>
+        <div class="web-row">
+          <div class="mini-tab">
+            <svg class="fav" viewBox="0 0 256 256"><use href="#icon-f2"/></svg>
+            <span>FLOW by MAM</span>
+            <span class="x">×</span>
+          </div>
+          <div class="lockup">
+            <svg class="lk-icon" viewBox="0 0 256 256"><use href="#icon-f2"/></svg>
+            <div class="lk-text">
+              <strong>FLOW</strong>
+              <span>by MAM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hs-strip">
+        <div class="strip-label">Home Screen &amp; Material You</div>
+        <div class="hs-row">
+          <div class="hs-item">
+            <div class="hs-ic-wrap">
+              <svg viewBox="0 0 256 256"><use href="#icon-f2"/></svg>
+            </div>
+            <span class="hs-lbl">FLOW</span>
+            <span class="hs-sub">Web PWA</span>
+          </div>
+          <div class="hs-item">
+            <div class="hs-ic-wrap">
+              <svg viewBox="0 0 256 256"><use href="#icon-f2"/></svg>
+              <div class="bell-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+            </div>
+            <span class="hs-lbl">FLOW Notif</span>
+            <span class="hs-sub">Companion</span>
+          </div>
+          <div class="hs-item">
+            <div class="mono-circle">
+              <svg width="30" height="30" viewBox="0 0 256 256" fill="none">
+                <g transform="translate(-2, 4)">
+                  <path d="M68 189 L88 78 C91 61, 105 52, 122 52 L131 52 L106 189 C104 199, 95 205, 85 205 C74 205, 66 198, 68 189 Z" fill="#fed7aa"/>
+                  <path d="M90 78 C93 61, 107 52, 124 52 L182 50 C193 49, 201 57, 198 68 C195 79, 185 85, 173 86 L112 89 L88 89 Z" fill="#fed7aa"/>
+                  <path d="M83 128 C108 122, 134 119, 159 114 C169 112, 177 119, 175 129 C173 139, 164 146, 153 148 C130 153, 105 156, 79 157 Z" fill="#fed7aa"/>
+                </g>
+              </svg>
+            </div>
+            <span class="hs-lbl">Themed</span>
+            <span class="hs-sub">Material You</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Keunggulan:</strong> Kontras paling tajam di ukuran <strong>favicon 16×16</strong> dan mudah dijadikan template seragam untuk App #2/#3 MAM.
+      </div>
+    </section>
+
+  </div>
+
+  <div class="footer-tip">
+    <strong>Saran Ekosistem Multi-App:</strong> Pakai <strong>F</strong> untuk ikon aplikasi <strong>FLOW</strong> agar unik, lalu simpan <strong>M</strong> sebagai monogram/brand mark induk <em>“by MAM”</em> di footer &amp; halaman About.
+  </div>
+
+</body>
+</html>
